@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -16,8 +18,28 @@ class _MainAppState extends State<MainApp> {
 
   void incrementar() {
     setState(() {
-      contador++;
+      if (contador < 10) {
+        contador++;
+      } else {
+        mostrarSnackbar("O contador não pode ser maior que 10");
+      }
     });
+  }
+
+  void decrementar() {
+    setState(() {
+      if (contador > 0) {
+        contador--;
+      } else {
+        mostrarSnackbar("O contador não pode ser menor que 0");
+      }
+    });
+  }
+
+  void mostrarSnackbar(String mensagem) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(mensagem), duration: Duration(seconds: 2)),
+    );
   }
 
   @override
@@ -25,10 +47,21 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        floatingActionButton: FloatingActionButton(
-          onPressed: incrementar,
-          backgroundColor: Colors.green,
-          child: Icon(Icons.add, color: Colors.white),
+        floatingActionButton: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            FloatingActionButton(
+              onPressed: decrementar,
+              backgroundColor: Colors.red,
+              child: Icon(Icons.remove),
+            ),
+            SizedBox(width: 10),
+            FloatingActionButton(
+              onPressed: incrementar,
+              backgroundColor: Colors.green,
+              child: Icon(Icons.add),
+            ),
+          ],
         ),
         appBar: AppBar(
           title: Column(
